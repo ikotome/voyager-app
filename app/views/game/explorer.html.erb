@@ -1,0 +1,135 @@
+<<% content_for :title, "ミミック探索" %>
+
+<div class="explorer-screen min-h-screen p-4 flex flex-col">
+  <!-- ヘッダー -->
+  <div class="header mb-8 text-center">
+    <h1 class="text-4xl font-bold text-amber-100 mb-2">ミミック探索</h1>
+    <p class="text-amber-300 text-lg">古の魔法により隠されし手がかりを見つけよ</p>
+  </div>
+
+  <!-- 羊皮紙風ヒント表示エリア -->
+  <div class="parchment-container flex-1 mb-8">
+    <div class="parchment bg-amber-50 bg-opacity-90 rounded-lg shadow-2xl p-8 mx-4 relative overflow-hidden">
+      <!-- 羊皮紙の装飾 -->
+      <div class="parchment-decoration absolute top-2 left-2 w-8 h-8 bg-amber-600 rounded-full opacity-20"></div>
+      <div class="parchment-decoration absolute bottom-2 right-2 w-6 h-6 bg-amber-600 rounded-full opacity-20"></div>
+      <div class="parchment-decoration absolute top-2 right-2 w-4 h-4 bg-amber-600 rounded-full opacity-20"></div>
+      
+      <div class="parchment-content text-stone-800">
+        <h2 class="hint-title text-2xl font-bold mb-6 text-center text-amber-800">魔法の手がかり</h2>
+        
+        <!-- ヒント表示エリア -->
+        <div class="hints-container space-y-4">
+          <div class="hint-item invisible-ink revealed" data-hint-index="0">
+            <div class="hint-number bg-amber-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold mb-2">1</div>
+            <p class="hint-text text-lg leading-relaxed"><%= @hints[0] %></p>
+          </div>
+          
+          <% @hints[1..-1].each_with_index do |hint, index| %>
+            <div class="hint-item invisible-ink" data-hint-index="<%= index + 1 %>">
+              <div class="hint-number bg-amber-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold mb-2"><%= index + 2 %></div>
+              <p class="hint-text text-lg leading-relaxed"><%= hint %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ヒント表示ボタン -->
+  <div class="controls-container text-center mb-8">
+    <button id="reveal-hint-btn" class="crystal-button bg-gradient-to-br from-blue-400 to-purple-500 hover:from-blue-500 hover:to-purple-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg transform transition-all duration-200 hover:scale-105">
+      <span class="crystal-glow">✨ 次の手がかりを炙り出す ✨</span>
+    </button>
+  </div>
+
+  <!-- フッターナビ -->
+  <div class="footer-nav flex justify-center space-x-4">
+    <%= link_to controller_path, class: "nav-stone bg-stone-600 hover:bg-stone-500 px-6 py-3 rounded-lg text-amber-200 transition-colors flex items-center space-x-2" do %>
+      <span>🎮</span>
+      <span>制御台</span>
+    <% end %>
+    <%= link_to status_path, class: "nav-stone bg-stone-600 hover:bg-stone-500 px-6 py-3 rounded-lg text-amber-200 transition-colors flex items-center space-x-2" do %>
+      <span>📊</span>
+      <span>状態確認</span>
+    <% end %>
+  </div>
+</div>
+
+<style>
+/* 炙り出し効果のためのCSS */
+.invisible-ink {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.8s ease-in-out;
+}
+
+.invisible-ink.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.invisible-ink.revealing {
+  animation: revealText 1.5s ease-in-out forwards;
+}
+
+@keyframes revealText {
+  0% {
+    opacity: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(139, 69, 19, 0.3) 50%, transparent 100%);
+    background-size: 200% 100%;
+    background-position: -200% 0;
+  }
+  50% {
+    background-position: 200% 0;
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+    background: none;
+    transform: translateY(0);
+  }
+}
+
+.crystal-glow {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.parchment {
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(139, 69, 19, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 80% 80%, rgba(139, 69, 19, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  let currentHintIndex = 0;
+  const hints = document.querySelectorAll('.hint-item');
+  const revealButton = document.getElementById('reveal-hint-btn');
+  
+  function revealNextHint() {
+    if (currentHintIndex < hints.length - 1) {
+      currentHintIndex++;
+      const nextHint = hints[currentHintIndex];
+      
+      nextHint.classList.add('revealing');
+      
+      setTimeout(() => {
+        nextHint.classList.remove('revealing');
+        nextHint.classList.add('revealed');
+      }, 1500);
+      
+      // 最後のヒントの場合、ボタンを無効化
+      if (currentHintIndex >= hints.length - 1) {
+        revealButton.style.opacity = '0.5';
+        revealButton.disabled = true;
+        revealButton.innerHTML = '<span>✨ すべての手がかりが明らかになりました ✨</span>';
+      }
+    }
+  }
+  
+  revealButton.addEventListener('click', revealNextHint);
+});
+</script>

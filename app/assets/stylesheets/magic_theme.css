@@ -1,0 +1,515 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ミミック宝探し - ファンタジーRPG風テーマ */
+:root {
+  --fantasy-bg: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+  --stone-dark: #44403c;
+  --stone-light: #57534e;
+  --stone-border: #78716c;
+  --amber-primary: #fbbf24;
+  --amber-light: #fcd34d;
+  --amber-dark: #f59e0b;
+  --emerald-glow: #10b981;
+  --red-danger: #dc2626;
+  --purple-magic: #8b5cf6;
+  --parchment: #fefce8;
+  --text-primary: #fef3c7;
+  --text-secondary: #fbbf24;
+}
+
+/* General Body Styling */
+body.magic-theme {
+  background: radial-gradient(circle at center, #101020 0%, #050510 100%);
+  font-family: 'Cinzel', serif; /* More fantasy-appropriate */
+  color: var(--color-light-text);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.screen-container {
+  width: 100%;
+  max-width: 450px;
+  height: 100vh;
+  max-height: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  box-sizing: border-box;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.4); /* Slightly darker overlay */
+  border-radius: 15px;
+  box-shadow: var(--shadow-deep), 0 0 20px rgba(58, 110, 165, 0.5); /* Deeper glow */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Explorer Screen */
+.explorer-screen {
+  /* Specific adjustments if needed */
+}
+
+/* Ethereal Hint Display (formerly Parchment) */
+.parchment-container {
+  background: linear-gradient(145deg, rgba(58, 110, 165, 0.15), rgba(122, 73, 136, 0.15));
+  border: 1px solid rgba(58, 110, 165, 0.4);
+  border-radius: 12px;
+  padding: 28px;
+  margin-top: 40px;
+  box-shadow: var(--shadow-deep), 0 0 10px rgba(58, 110, 165, 0.4);
+  width: 90%;
+  max-width: 380px;
+  position: relative;
+  backdrop-filter: blur(6px); /* Slightly more blur */
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.parchment-content {
+  color: var(--color-light-text);
+  font-family: 'Cinzel', serif;
+  font-size: 1.4em;
+  line-height: 1.7;
+}
+
+.hint-title {
+  text-align: center;
+  margin-bottom: 18px;
+  font-weight: 700;
+  color: var(--color-accent-gold);
+  text-shadow: 0 0 8px var(--color-glow-gold);
+}
+
+/* Aburidashi (Invisible Ink) Effect - Refined */
+.aburidashi {
+  color: transparent;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.4);
+  transition: all 1.8s ease-in-out;
+}
+
+.aburidashi.revealed {
+  color: var(--color-light-text);
+  text-shadow: none;
+}
+
+/* Polished Crystal Button */
+.crystal-button {
+  background: linear-gradient(145deg, var(--color-accent-blue), var(--color-accent-purple));
+  border: none;
+  border-radius: 15px;
+  padding: 20px 40px;
+  margin: 30px;
+  font-family: 'Cinzel', serif; /* Changed to Cinzel */
+  font-size: 1.2em;
+  color: white;
+  cursor: pointer;
+  position: relative;
+  box-shadow: var(--shadow-deep), 0 0 20px rgba(74, 144, 226, 0.6); /* Stronger glow */
+  transition: all 0.4s ease;
+  text-shadow: 0 0 8px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+
+.crystal-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.crystal-button:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-deep), 0 0 30px rgba(74, 144, 226, 0.8); /* More intense glow */
+}
+
+.crystal-button:hover::before {
+  transform: translateX(0%);
+}
+
+/* Bottom UI Elements */
+.bottom-ui {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  padding: 0 20px 20px 20px;
+}
+
+/* Glowing Compass Map */
+.compass-map {
+  width: 100px;
+  height: 100px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  border: 2px solid var(--color-accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-deep), 0 0 15px rgba(74, 144, 226, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.compass-map::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-glow-blue) 0%, transparent 70%);
+  opacity: 0.4;
+  animation: pulse-glow 3.5s infinite alternate;
+}
+
+.compass-rose {
+  width: 80px;
+  height: 80px;
+  background: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath fill="%23e0e0f0" d="M12 2L9 9l-7 3 7 3 2 7 3-7 7-3-7-3-2-7z"/%3E%3C/svg%3E') no-repeat center center;
+  background-size: contain;
+  filter: drop-shadow(0 0 8px var(--color-glow-blue));
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating Rune Shards */
+.rune-shards {
+  display: flex;
+  gap: 18px;
+}
+
+.rune-shard {
+  font-family: 'Cinzel', serif;
+  font-size: 2.5em;
+  color: var(--color-accent-purple);
+  text-shadow: 0 0 15px var(--color-glow-purple);
+  animation: float 3.5s ease-in-out infinite, pulse-glow-purple 2.5s infinite alternate;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes pulse-glow-purple {
+  0%, 100% { text-shadow: 0 0 15px var(--color-glow-purple); }
+  50% { text-shadow: 0 0 25px var(--color-glow-purple); }
+}
+
+/* Controller Screen */
+.controller-screen {
+  /* Specific adjustments if needed */
+}
+
+/* Top Status Bar - Sleeker Gauges */
+.top-status-bar {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gauge-label {
+  font-family: 'Cinzel', serif; /* Changed to Cinzel */
+  font-size: 0.9em;
+  color: var(--color-light-text);
+  opacity: 0.8;
+}
+
+.magic-gauge {
+  width: 120px;
+  height: 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--color-accent-blue);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 6px rgba(0,0,0,0.9), 0 0 10px rgba(74, 144, 226, 0.4);
+  position: relative;
+}
+
+.gauge-fill {
+  height: 100%;
+  background: linear-gradient(to right, #2ecc71, #27ae60); /* Green for good */
+  border-radius: 10px;
+  transition: width 0.6s ease-in-out;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.battery-gauge .gauge-fill {
+  background: linear-gradient(to right, #d4af37, #e67e22); /* Gold/Orange for battery */
+}
+
+/* Control Pad (Rune Circle) - Grimoire Style */
+.control-pad-container {
+  position: relative;
+  width: 350px;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.rune-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(50, 50, 60, 0.8) 0%, rgba(20, 20, 30, 0.9) 100%); /* Darker, more solid */
+  border: 3px solid var(--color-accent-gold); /* Gold border */
+  box-shadow: var(--shadow-deep), 0 0 30px rgba(212, 175, 55, 0.6); /* Gold glow */
+  position: relative;
+  overflow: hidden;
+  /* Removed ::before dashed animation */
+}
+
+.direction-button {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: rgba(50, 50, 60, 0.7); /* Dark stone-like */
+  border: 2px solid var(--color-accent-blue); /* Blue glow border */
+  color: var(--color-light-text);
+  font-family: 'Cinzel', serif; /* Cinzel for buttons */
+  font-size: 1.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(74, 144, 226, 0.5); /* Blue glow */
+  transition: all 0.3s ease;
+  text-shadow: 0 0 8px rgba(74, 144, 226, 0.7);
+}
+
+.direction-button:hover {
+  background-color: rgba(70, 70, 80, 0.8);
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 0 25px rgba(74, 144, 226, 0.8); /* More intense blue glow */
+}
+
+.direction-button.north {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.direction-button.north-east {
+  top: 15%;
+  right: 15%;
+  transform: translate(50%, -50%);
+}
+.direction-button.east {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+.direction-button.south-east {
+  bottom: 15%;
+  right: 15%;
+  transform: translate(50%, 50%);
+}
+.direction-button.south {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.direction-button.south-west {
+  bottom: 15%;
+  left: 15%;
+  transform: translate(-50%, 50%);
+}
+.direction-button.west {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+.direction-button.north-west {
+  top: 15%;
+  left: 15%;
+  transform: translate(-50%, -50%);
+}
+
+.direction-button.stop {
+  width: 100px;
+  height: 100px;
+  background-color: var(--color-stop-red); /* Darker red */
+  border-color: #ff4500;
+  font-size: 2.2em;
+  box-shadow: var(--shadow-deep), 0 0 20px var(--color-stop-glow); /* Intense red glow */
+  animation: pulse-stop 1.5s infinite alternate; /* Pulsating glow */
+}
+
+.direction-button.stop:hover {
+  background-color: #a00000;
+  box-shadow: var(--shadow-deep), 0 0 30px var(--color-stop-glow);
+}
+
+@keyframes pulse-stop {
+  0%, 100% { box-shadow: var(--shadow-deep), 0 0 20px var(--color-stop-glow); }
+  50% { box-shadow: var(--shadow-deep), 0 0 40px var(--color-stop-glow); }
+}
+
+/* Polished Stone Tablet Button */
+.stone-tablet-button {
+  background-color: rgba(30, 30, 40, 0.7); /* Darker, more solid */
+  border: 2px solid var(--color-accent-gold);
+  border-radius: 10px;
+  padding: 20px 50px;
+  font-family: 'Cinzel', serif; /* Changed to Cinzel */
+  font-size: 1.4em;
+  color: var(--color-light-text);
+  cursor: pointer;
+  box-shadow: var(--shadow-deep), 0 0 15px rgba(212, 175, 55, 0.5); /* Gold glow */
+  transition: all 0.4s ease;
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.7);
+  overflow: hidden;
+}
+
+.stone-tablet-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.stone-tablet-button:hover {
+  background-color: rgba(40, 40, 50, 0.8);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-deep), 0 0 25px rgba(212, 175, 55, 0.8); /* More intense gold glow */
+}
+
+.stone-tablet-button:hover::before {
+  transform: translateX(0%);
+}
+
+/* Status Screen */
+.status-screen {
+  justify-content: flex-start;
+  padding-top: 40px;
+}
+
+.status-title {
+  font-size: 2.5em;
+  margin-bottom: 40px;
+  color: var(--color-accent-gold);
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.7);
+  font-family: 'Cinzel', serif;
+}
+
+.status-panels-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 90%;
+  max-width: 400px;
+  margin-bottom: 40px;
+}
+
+.status-panel {
+  background-color: rgba(0, 0, 0, 0.5); /* Darker background */
+  border: 1px solid var(--color-accent-blue);
+  border-radius: 12px;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-deep), 0 0 10px rgba(58, 110, 165, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.panel-label {
+  font-family: 'Cinzel', serif; /* Changed to Cinzel */
+  font-size: 1.1em;
+  color: var(--color-light-text);
+  opacity: 0.9;
+}
+
+.panel-value {
+  font-family: 'Cinzel', serif; /* Changed to Cinzel */
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--color-accent-gold);
+}
+
+.status-connected {
+  color: #2ecc71;
+} /* Green */
+.status-good {
+  color: #d4af37;
+} /* Gold */
+.status-ok {
+  color: #3a6ea5;
+} /* Blue */
+
+/* Ancient Handle Button - Refined */
+.ancient-handle-button {
+  background: linear-gradient(145deg, #34495e, #2c3e50); /* Dark metallic */
+  border: 2px solid #7f8c8d;
+  border-radius: 45px;
+  padding: 20px 60px;
+  font-family: 'Cinzel', serif; /* Changed to Cinzel */
+  font-size: 1.6em;
+  color: var(--color-light-text);
+  cursor: pointer;
+  box-shadow: var(--shadow-deep), 0 0 20px rgba(127, 140, 141, 0.6); /* Stronger glow */
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.ancient-handle-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.ancient-handle-button:hover {
+  background: linear-gradient(145deg, #2c3e50, #34495e);
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-deep), 0 0 30px rgba(127, 140, 141, 0.9);
+}
+
+.ancient-handle-button:hover::before {
+  transform: translateX(0%);
+}
+
+.handle-text {
+  position: relative;
+  z-index: 1;
+}
