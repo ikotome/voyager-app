@@ -41,58 +41,85 @@
   </div>
 </div>
 
-<!-- 制御パネル -->
+<!-- メッセージ表示エリア -->
 <div class="game-card fade-in-up">
-  <div class="game-card-header">
-    🎛️ 制御パネル
-  </div>
-  
-  <div class="game-grid game-grid-2">
-    <!-- 基本制御 -->
-    <div class="space-y-4">
-      <h3 class="section-title">基本制御</h3>
-      
-      <div class="space-y-3">
-        <button onclick="sendCommand('activate')" 
-                class="btn-primary w-full">
-          🟢 ミミック起動
-        </button>
-        
-        <button onclick="sendCommand('sleep')" 
-                class="btn-primary w-full">
-          💤 スリープモード
-        </button>
-        
-        <button onclick="sendCommand('recall')" 
-                class="btn-primary w-full">
-          🔄 帰還指令
-        </button>
-      </div>
-    </div>
-    
-    <!-- 高度制御 -->
-    <div class="space-y-4">
-      <h3 class="section-title">高度制御</h3>
-      
-      <div class="space-y-3">
-        <button onclick="sendCommand('scan')" 
-                class="btn-primary w-full">
-          🔎 環境スキャン
-        </button>
-        
-        <button onclick="sendCommand('stealth')" 
-                class="btn-primary w-full">
-          👤 ステルスモード
-        </button>
-        
-        <button onclick="sendCommand('emergency')" 
-                class="btn-danger w-full">
-          🚨 緊急停止
-        </button>
-      </div>
-    </div>
+  <div id="message-area" class="message-area">
+    <!-- メッセージがここに表示されます -->
   </div>
 </div>
+
+<!-- 8方向制御パネル -->
+<div class="game-card fade-in-up">
+  <div class="game-card-header">
+    🕹️ 方向制御パネル
+  </div>
+  
+  <div class="direction-controller">
+    <!-- 中央停止ボタン -->
+    <button id="stop-btn" 
+            class="stop-btn"
+            data-direction="stop">
+      <span>●</span>
+    </button>
+    
+    <!-- 8方向ボタン -->
+    <!-- 北 -->
+    <button class="direction-btn direction-btn-north"
+            data-direction="north">
+      <span>↑</span>
+    </button>
+    
+    <!-- 北東 -->
+    <button class="direction-btn direction-btn-northeast"
+            data-direction="northeast">
+      <span>↗</span>
+    </button>
+    
+    <!-- 東 -->
+    <button class="direction-btn direction-btn-east"
+            data-direction="east">
+      <span>→</span>
+    </button>
+    
+    <!-- 南東 -->
+    <button class="direction-btn direction-btn-southeast"
+            data-direction="southeast">
+      <span>↘</span>
+    </button>
+    
+    <!-- 南 -->
+    <button class="direction-btn direction-btn-south"
+            data-direction="south">
+      <span>↓</span>
+    </button>
+    
+    <!-- 南西 -->
+    <button class="direction-btn direction-btn-southwest"
+            data-direction="southwest">
+      <span>↙</span>
+    </button>
+    
+    <!-- 西 -->
+    <button class="direction-btn direction-btn-west"
+            data-direction="west">
+      <span>←</span>
+    </button>
+    
+    <!-- 北西 -->
+    <button class="direction-btn direction-btn-northwest"
+            data-direction="northwest">
+      <span>↖</span>
+    </button>
+  </div>
+  
+  <!-- 操作説明 -->
+  <div class="text-center mt-6" style="color: var(--text-muted);">
+    <p class="text-sm">8方向制御システム</p>
+    <p class="text-xs mt-1">● 停止 | ↑←↓→ 移動 | 斜め移動可能</p>
+  </div>
+</div>
+
+
 
 <!-- 通信ログ -->
 <div class="game-card fade-in-up">
@@ -102,7 +129,7 @@
   
   <div id="command-log" class="terminal-log">
     <div class="terminal-line">[<%= Time.current.strftime("%H:%M:%S") %>] システム初期化完了</div>
-    <div class="terminal-line">[<%= Time.current.strftime("%H:%M:%S") %>] 制御装置待機中...</div>
+    <div class="terminal-line">[<%= Time.current.strftime("%H:%M:%S") %>] 8方向制御装置待機中...</div>
   </div>
   
   <div class="text-center mt-4">
@@ -113,370 +140,14 @@
 </div>
 
 <script>
-function sendCommand(command) {
-  const log = document.getElementById('command-log');
-  const timestamp = new Date().toLocaleTimeString();
-  
-  // ログに追加
-  const logEntry = document.createElement('div');
-  logEntry.className = 'terminal-line';
-  logEntry.textContent = `[${timestamp}] 指令送信: ${command}`;
-  log.appendChild(logEntry);
-  
-  // 成功/失敗の擬似判定
-  setTimeout(() => {
-    const success = Math.random() > 0.2; // 80%の確率で成功
-    const statusEntry = document.createElement('div');
-    statusEntry.className = 'terminal-line';
-    
-    if (success) {
-      statusEntry.textContent = `[${timestamp}] ✅ 指令実行成功`;
-      statusEntry.style.color = 'var(--success)';
-    } else {
-      statusEntry.textContent = `[${timestamp}] ❌ 指令実行失敗`;
-      statusEntry.style.color = 'var(--error)';
-    }
-    
-    log.appendChild(statusEntry);
-    log.scrollTop = log.scrollHeight;
-  }, 500);
-}
-
-function clearLog() {
-  const log = document.getElementById('command-log');
-  log.innerHTML = `
-    <div class="terminal-line">[${new Date().toLocaleTimeString()}] ログクリア完了</div>
-    <div class="terminal-line">[${new Date().toLocaleTimeString()}] 制御装置待機中...</div>
-  `;
-}
-
-// ページロード時のアニメーション
 document.addEventListener('DOMContentLoaded', function() {
-  const cards = document.querySelectorAll('.fade-in-up');
-  
-  cards.forEach((card, index) => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(20px)';
-    
-    setTimeout(() => {
-      card.style.transition = 'all 0.5s ease';
-      card.style.opacity = '1';
-      card.style.transform = 'translateY(0)';
-    }, 100 * index);
-  });
-});
-</script>
-
-<div class="mimic-controller min-h-screen bg-gradient-to-br from-stone-900 via-stone-800 to-amber-900 p-4 flex flex-col">
-  <!-- ナビゲーション -->
-  <nav class="w-full max-w-4xl mx-auto mb-4">
-    <div class="flex justify-between items-center bg-stone-800/80 backdrop-blur-sm rounded-xl p-3 border border-amber-600/30">
-      <h1 class="text-xl font-bold text-amber-100">🔮 ミミック制御装置</h1>
-      <div class="flex space-x-2">
-        <%= link_to explorer_path, class: "px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg transition-colors" do %>
-          探索画面
-        <% end %>
-        <!--
-        <%= link_to status_path, class: "px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors" do %>
-          機器診断
-        <% end %>
-        --->
-      </div>
-    </div>
-  </nav>
-
-  <div class="flex-1 flex justify-center max-w-4xl mx-auto w-full">
-    <!-- コントローラー -->
-    <div class="w-full max-w-md">
-      <!-- メッセージ表示エリア -->
-      <div id="message-area" class="mb-4 min-h-[60px] flex items-center justify-center">
-        <!-- メッセージがここに表示されます -->
-      </div>
-
-      <!-- メイン制御パネル -->
-      <div class="control-panel">
-        <div class="direction-controller relative w-80 h-80 mx-auto bg-gradient-to-br from-stone-700 via-stone-800 to-stone-900 rounded-xl border-2 border-stone-600 shadow-xl">
-          
-          <!-- 中央停止ボタン -->
-                    <!-- 中央停止ボタン -->
-          <button id="stop-btn" 
-                  class="bg-gradient-to-br from-red-600 to-red-700 
-                         rounded-full border-2 border-red-500 
-                         flex items-center justify-center text-white font-bold text-xl 
-                         shadow-md transition-colors duration-200 
-                         hover:bg-red-500 hover:shadow-lg
-                         touch-manipulation select-none"
-                  data-direction="Stop">
-            <span class="text-2xl">●</span>
-          </button>
-          
-          <!-- 8方向ボタン -->
-          <!-- Forward (北) -->
-          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
-                         rounded-lg border border-stone-500 
-                         flex items-center justify-center text-white font-bold text-lg 
-                         transition-colors duration-200 
-                         touch-manipulation select-none"
-                  data-direction="Forward">
-            <span>↑</span>
-          </button>
-          
-          <!-- RightForward (北東) -->
-          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
-                         rounded-lg border border-stone-500 
-                         flex items-center justify-center text-white font-bold text-lg 
-                         transition-colors duration-200 
-                         touch-manipulation select-none"
-                  data-direction="RightForward">
-            <span>↗</span>
-          </button>
-          
-          <!-- Right (東) -->
-          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
-                         rounded-lg border border-stone-500 
-                         flex items-center justify-center text-white font-bold text-lg 
-                         transition-colors duration-200 
-                         touch-manipulation select-none"
-                  data-direction="Right">
-            <span>→</span>
-          </button>
-          
-          <!-- RightBackward (南東) -->
-          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
-                         rounded-lg border border-stone-500 
-                         flex items-center justify-center text-white font-bold text-lg 
-                         transition-colors duration-200 
-                         touch-manipulation select-none"
-                  data-direction="RightBackward">
-            <span>↘</span>
-          </button>
-          
-          <!-- Backward (南) -->
-          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
-                         rounded-lg border border-stone-500 
-                         flex items-center justify-center text-white font-bold text-lg 
-                         transition-colors duration-200 
-                         touch-manipulation select-none"
-                  data-direction="Backward">
-            <span>↓</span>
-          </button>
-          
-          <!-- LeftBackward (南西) -->
-          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
-                         rounded-lg border border-stone-500 
-                         flex items-center justify-center text-white font-bold text-lg 
-                         transition-colors duration-200 
-                         touch-manipulation select-none"
-                  data-direction="LeftBackward">
-            <span>↙</span>
-          </button>
-          
-          <!-- Left (西) -->
-          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
-                         rounded-lg border border-stone-500 
-                         flex items-center justify-center text-white font-bold text-lg 
-                         transition-colors duration-200 
-                         touch-manipulation select-none"
-                  data-direction="Left">
-            <span>←</span>
-          </button>
-          
-          <!-- LeftForward (北西) -->
-          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
-                         rounded-lg border border-stone-500 
-                         flex items-center justify-center text-white font-bold text-lg 
-                         transition-colors duration-200 
-                         touch-manipulation select-none"
-                  data-direction="LeftForward">
-            <span>↖</span>
-          </button>
-        </div>
-        
-        <!-- 操作説明 -->
-        <div class="instructions mt-4 text-center text-amber-300/60 text-sm">
-          <p>Curiosity/WebAPI準拠ローバーコントローラー</p>
-          <p class="mt-1">●停止 | ↑←↓→移動</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- 完全位置固定CSS -->
-<style>
-/* ボタンの位置を絶対固定 - 最強版 */
-.direction-controller {
-  position: relative !important;
-  overflow: hidden !important;
-}
-
-/* 全ボタンの基本固定 */
-.direction-btn, #stop-btn {
-  position: absolute !important;
-  top: var(--btn-top) !important;
-  left: var(--btn-left) !important;
-  right: var(--btn-right) !important;
-  bottom: var(--btn-bottom) !important;
-  transform: var(--btn-transform) !important;
-  width: var(--btn-width) !important;
-  height: var(--btn-height) !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-/* 停止ボタンの完全固定 */
-#stop-btn {
-  --btn-top: 50%;
-  --btn-left: 50%;
-  --btn-right: auto;
-  --btn-bottom: auto;
-  --btn-transform: translate(-50%, -50%);
-  --btn-width: 4rem;
-  --btn-height: 4rem;
-}
-
-/* 方向ボタンの個別固定位置 */
-.direction-btn[data-direction="Forward"] {
-  --btn-top: 0.75rem;
-  --btn-left: 50%;
-  --btn-right: auto;
-  --btn-bottom: auto;
-  --btn-transform: translateX(-50%);
-  --btn-width: 3rem;
-  --btn-height: 3rem;
-}
-
-.direction-btn[data-direction="RightForward"] {
-  --btn-top: 1.5rem;
-  --btn-left: auto;
-  --btn-right: 1.5rem;
-  --btn-bottom: auto;
-  --btn-transform: none;
-  --btn-width: 3rem;
-  --btn-height: 3rem;
-}
-
-.direction-btn[data-direction="Right"] {
-  --btn-top: 50%;
-  --btn-left: auto;
-  --btn-right: 0.75rem;
-  --btn-bottom: auto;
-  --btn-transform: translateY(-50%);
-  --btn-width: 3rem;
-  --btn-height: 3rem;
-}
-
-.direction-btn[data-direction="RightBackward"] {
-  --btn-top: auto;
-  --btn-left: auto;
-  --btn-right: 1.5rem;
-  --btn-bottom: 1.5rem;
-  --btn-transform: none;
-  --btn-width: 3rem;
-  --btn-height: 3rem;
-}
-
-.direction-btn[data-direction="Backward"] {
-  --btn-top: auto;
-  --btn-left: 50%;
-  --btn-right: auto;
-  --btn-bottom: 0.75rem;
-  --btn-transform: translateX(-50%);
-  --btn-width: 3rem;
-  --btn-height: 3rem;
-}
-
-.direction-btn[data-direction="LeftBackward"] {
-  --btn-top: auto;
-  --btn-left: 1.5rem;
-  --btn-right: auto;
-  --btn-bottom: 1.5rem;
-  --btn-transform: none;
-  --btn-width: 3rem;
-  --btn-height: 3rem;
-}
-
-.direction-btn[data-direction="Left"] {
-  --btn-top: 50%;
-  --btn-left: 0.75rem;
-  --btn-right: auto;
-  --btn-bottom: auto;
-  --btn-transform: translateY(-50%);
-  --btn-width: 3rem;
-  --btn-height: 3rem;
-}
-
-.direction-btn[data-direction="LeftForward"] {
-  --btn-top: 1.5rem;
-  --btn-left: 1.5rem;
-  --btn-right: auto;
-  --btn-bottom: auto;
-  --btn-transform: none;
-  --btn-width: 3rem;
-  --btn-height: 3rem;
-}
-
-/* 視覚エフェクトのみ（位置変更なし） */
-.button-active {
-  box-shadow: inset 0 4px 8px rgba(0,0,0,0.3) !important;
-  opacity: 0.8 !important;
-}
-
-/* 変形を完全に無効化 */
-.direction-btn:hover,
-.direction-btn:active,
-.direction-btn:focus,
-#stop-btn:hover,
-#stop-btn:active,
-#stop-btn:focus {
-  transform: var(--btn-transform) !important;
-  top: var(--btn-top) !important;
-  left: var(--btn-left) !important;
-  right: var(--btn-right) !important;
-  bottom: var(--btn-bottom) !important;
-  position: absolute !important;
-}
-
-/* JavaScript影響の完全無効化 */
-.direction-btn[style],
-#stop-btn[style] {
-  position: absolute !important;
-  top: var(--btn-top) !important;
-  left: var(--btn-left) !important;
-  right: var(--btn-right) !important;
-  bottom: var(--btn-bottom) !important;
-  transform: var(--btn-transform) !important;
-}
-
-@keyframes pulse-success {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-@keyframes shake-error {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
-}
-
-.message-success {
-  animation: pulse-success 0.6s ease-in-out;
-}
-
-.message-error {
-  animation: shake-error 0.5s ease-in-out;
-}
-</style>
-
-<!-- JavaScript -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  console.log('🔮 Curiosity/WebAPI ミミック制御装置が初期化されました');
+  console.log('🔮 ミミック制御装置が初期化されました');
   
   // 要素の取得
   const directionButtons = document.querySelectorAll('.direction-btn');
   const stopButton = document.getElementById('stop-btn');
   const messageArea = document.getElementById('message-area');
+  const commandLog = document.getElementById('command-log');
   
   // すべてのボタン
   const allButtons = [...directionButtons, stopButton];
@@ -513,7 +184,7 @@ document.addEventListener('DOMContentLoaded', function() {
     sendRoverCommand(direction);
   }
   
-  // タッチ/マウスイベント処理
+  // タッチ開始
   function handleTouchStart(event) {
     event.preventDefault();
     this.classList.add('button-active');
@@ -524,70 +195,85 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
   
+  // タッチ終了
   function handleTouchEnd(event) {
     event.preventDefault();
     this.classList.remove('button-active');
   }
   
+  // マウス押下
   function handleMouseDown(event) {
     this.classList.add('button-active');
   }
   
+  // マウス離上
   function handleMouseUp(event) {
     this.classList.remove('button-active');
   }
   
-  // ボタンエフェクト（位置固定）
+  // ボタンエフェクト
   function addButtonEffect(button) {
-    // 位置を変更せず、視覚的エフェクトのみ
-    button.style.boxShadow = 'inset 0 4px 8px rgba(0,0,0,0.3)';
-    button.style.opacity = '0.8';
+    // リップルエフェクト
+    const ripple = document.createElement('div');
+    ripple.className = 'ripple-effect';
+    ripple.style.cssText = `
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.6);
+      animation: ripple 0.6s ease-out forwards;
+      pointer-events: none;
+      z-index: 10;
+    `;
+    
+    button.style.position = 'relative';
+    button.appendChild(ripple);
     
     setTimeout(() => {
-      button.style.boxShadow = '';
-      button.style.opacity = '';
-    }, 150);
+      if (ripple.parentNode) {
+        ripple.remove();
+      }
+    }, 600);
   }
   
-  // Curiosity/WebAPI仕様のモックデータ生成
-  function generateCuriosityData(direction) {
+  // モックセンサーデータ生成
+  function generateMockSensorData(direction) {
     return {
-      id: 'mimic-rover-001',
-      uptime: Math.floor(Math.random() * 86400), // 0-24時間（秒）
-      batteryLevel: (Math.random() * (95 - 20) + 20).toFixed(1), // 20-95%
-      voltage: (Math.random() * (4.2 - 3.3) + 3.3).toFixed(2), // 3.3-4.2V
-      isCharging: Math.random() > 0.8, // 20%の確率で充電中
-      temperature: (Math.random() * (35 - 15) + 15).toFixed(1), // 15-35°C
-      pressure: (Math.random() * (1050 - 950) + 950).toFixed(1), // 950-1050hPa
-      humidity: (Math.random() * (80 - 30) + 30).toFixed(1), // 30-80%
-      distance: (Math.random() * (500 - 10) + 10).toFixed(1), // 10-500cm
-      isCatching: Math.random() > 0.9, // 10%の確率でロック中
-      ledBrightness: Math.floor(Math.random() * 256), // 0-255
       direction: direction,
-      motorFrontLeft: Math.floor(Math.random() * 256), // 0-255
-      motorBackLeft: Math.floor(Math.random() * 256),
-      motorFrontRight: Math.floor(Math.random() * 256),
-      motorBackRight: Math.floor(Math.random() * 256),
-      // image: 画像ファイルは実装時に追加
+      temperature: Math.floor(Math.random() * (35 - 15) + 15), // 15-35°C
+      humidity: Math.floor(Math.random() * (80 - 30) + 30),    // 30-80%
+      battery: Math.floor(Math.random() * (100 - 20) + 20),   // 20-100%
+      distance: Math.floor(Math.random() * (500 - 10) + 10),  // 10-500cm
+      timestamp: new Date().toISOString()
     };
   }
   
-  // ローバーコマンド送信（Curiosity/WebAPI仕様）
+  // ローバーコマンド送信
   async function sendRoverCommand(direction) {
-    const roverData = generateCuriosityData(direction);
+    const sensorData = generateMockSensorData(direction);
     
-    console.log(`🚀 Curiosity送信コマンド: ${direction}`);
-    console.log('📊 ローバーデータ:', roverData);
+    console.log(`🚀 送信コマンド: ${direction}`);
+    console.log('📊 センサーデータ:', sensorData);
     
     // ローディング表示
     showLoadingMessage(direction);
     
+    // ログに追加
+    addToLog(`指令送信: ${getDirectionLabel(direction)}`);
+    
     try {
-      // フォームデータを作成（Curiosity/WebAPI仕様）
+      // フォームデータを作成
       const formData = new FormData();
-      Object.keys(roverData).forEach(key => {
-        formData.append(key, roverData[key]);
-      });
+      formData.append('direction', sensorData.direction);
+      formData.append('temperature', sensorData.temperature);
+      formData.append('humidity', sensorData.humidity);
+      formData.append('battery', sensorData.battery);
+      formData.append('distance', sensorData.distance);
+      formData.append('timestamp', sensorData.timestamp);
       
       // CSRF トークンの取得
       const csrfToken = document.querySelector('meta[name="csrf-token"]');
@@ -604,48 +290,55 @@ document.addEventListener('DOMContentLoaded', function() {
       const result = await response.json();
       
       if (response.ok && result.status === 'success') {
-        console.log('✅ Curiosity API送信成功:', result);
-        showSuccessMessage(direction, result);
+        console.log('✅ API送信成功:', result);
+        showSuccessMessage(direction, sensorData);
+        addToLog(`✅ ${getDirectionLabel(direction)} 送信成功`);
       } else {
-        console.error('❌ Curiosity API送信失敗:', result);
+        console.error('❌ API送信失敗:', result);
         showErrorMessage(direction, result);
+        addToLog(`❌ ${getDirectionLabel(direction)} 送信失敗`);
       }
       
     } catch (error) {
       console.error('💥 ネットワークエラー:', error);
       showErrorMessage(direction, { message: error.message });
+      addToLog(`💥 ネットワークエラー: ${error.message}`);
     }
   }
   
-  // メッセージ表示関数
+  // ローディングメッセージ
   function showLoadingMessage(direction) {
     messageArea.innerHTML = `
-      <div class="bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg flex items-center space-x-2">
-        <div class="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full"></div>
-        <span>送信中: ${getDirectionLabel(direction)}</span>
+      <div class="game-card" style="background: var(--accent-primary); color: white;">
+        <div class="flex items-center justify-center space-x-2">
+          <div class="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full"></div>
+          <span>送信中: ${getDirectionLabel(direction)}</span>
+        </div>
       </div>
     `;
   }
   
-  function showSuccessMessage(direction, result) {
+  // 成功メッセージ（センサー情報をヒントとして表示）
+  function showSuccessMessage(direction, sensorData) {
     messageArea.innerHTML = `
-      <div class="bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg message-success">
-        <div class="text-center">✅ ${getDirectionLabel(direction)} 送信成功</div>
-        <div class="text-xs text-green-100 opacity-90 text-center mt-1">
-          ID: ${result.data?.rover_id || 'N/A'}
+      <div class="game-card message-success" style="background: var(--success); color: white;">
+        <div class="text-center mb-2">✅ ${getDirectionLabel(direction)} 送信成功</div>
+        <div class="text-xs opacity-90 text-center">
+          🔋${sensorData.battery}% | 🌡️${sensorData.temperature}°C | 📏${sensorData.distance}cm | 💧${sensorData.humidity}%
         </div>
       </div>
     `;
     
     setTimeout(() => {
       messageArea.innerHTML = '';
-    }, 3000);
+    }, 4000);
   }
   
+  // エラーメッセージ
   function showErrorMessage(direction, result) {
     messageArea.innerHTML = `
-      <div class="bg-red-600 text-white px-4 py-2 rounded-lg shadow-lg message-error">
-        ❌ ${getDirectionLabel(direction)} 送信失敗
+      <div class="game-card message-error" style="background: var(--error); color: white;">
+        <div class="text-center">❌ ${getDirectionLabel(direction)} 送信失敗</div>
       </div>
     `;
     
@@ -654,20 +347,84 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 3000);
   }
   
+  // ログに追加
+  function addToLog(message) {
+    const timestamp = new Date().toLocaleTimeString();
+    const logEntry = document.createElement('div');
+    logEntry.className = 'terminal-line';
+    logEntry.textContent = `[${timestamp}] ${message}`;
+    commandLog.appendChild(logEntry);
+    commandLog.scrollTop = commandLog.scrollHeight;
+  }
+  
   // 方向ラベル取得
   function getDirectionLabel(direction) {
     const labels = {
-      'Forward': '前進',
-      'Backward': '後退',
-      'Left': '左',
-      'Right': '右',
-      'LeftForward': '左前',
-      'RightForward': '右前',
-      'LeftBackward': '左後',
-      'RightBackward': '右後',
-      'Stop': '停止'
+      'north': '北',
+      'northeast': '北東',
+      'east': '東',
+      'southeast': '南東',
+      'south': '南',
+      'southwest': '南西',
+      'west': '西',
+      'northwest': '北西',
+      'stop': '停止'
     };
     return labels[direction] || direction;
   }
+});
+
+// 追加機能のコマンド送信
+function sendSpecialCommand(command) {
+  const log = document.getElementById('command-log');
+  const timestamp = new Date().toLocaleTimeString();
+  
+  // ログに追加
+  const logEntry = document.createElement('div');
+  logEntry.className = 'terminal-line';
+  logEntry.textContent = `[${timestamp}] 特殊指令: ${command}`;
+  log.appendChild(logEntry);
+  
+  // 成功/失敗の擬似判定
+  setTimeout(() => {
+    const success = Math.random() > 0.2; // 80%の確率で成功
+    const statusEntry = document.createElement('div');
+    statusEntry.className = 'terminal-line';
+    
+    if (success) {
+      statusEntry.textContent = `[${timestamp}] ✅ 特殊指令実行成功`;
+      statusEntry.style.color = 'var(--success)';
+    } else {
+      statusEntry.textContent = `[${timestamp}] ❌ 特殊指令実行失敗`;
+      statusEntry.style.color = 'var(--error)';
+    }
+    
+    log.appendChild(statusEntry);
+    log.scrollTop = log.scrollHeight;
+  }, 500);
+}
+
+function clearLog() {
+  const log = document.getElementById('command-log');
+  log.innerHTML = `
+    <div class="terminal-line">[${new Date().toLocaleTimeString()}] ログクリア完了</div>
+    <div class="terminal-line">[${new Date().toLocaleTimeString()}] 8方向制御装置待機中...</div>
+  `;
+}
+
+// ページロード時のアニメーション
+document.addEventListener('DOMContentLoaded', function() {
+  const cards = document.querySelectorAll('.fade-in-up');
+  
+  cards.forEach((card, index) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    
+    setTimeout(() => {
+      card.style.transition = 'all 0.5s ease';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }, 100 * index);
+  });
 });
 </script>
