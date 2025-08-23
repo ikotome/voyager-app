@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', function() {
       z-index: 10;
     `;
     
-    button.style.position = 'relative';
+    // すでにposition: relativeがCSSで設定されているためJSでは設定しない
     button.appendChild(ripple);
     
     setTimeout(() => {
