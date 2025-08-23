@@ -15,8 +15,13 @@ services:
       - "3000:3000"
     depends_on:
       - backend
+    env_file:
+      - .env
+    environment:
+      - DATABASE_HOST=backend
+      - DATABASE_PORT=5432
     volumes:
-      - .:/myapp
+      - .:/rails
     networks:
       - front-tier
       - back-tier

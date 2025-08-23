@@ -2,11 +2,11 @@
 <html>
   <head>
     <title><%= content_for(:title) || "ミミック宝探し" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#2c1810">
+    <meta name="theme-color" content="#1a1625">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -24,8 +24,8 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="magic-theme bg-stone-800 text-amber-50 min-h-screen font-serif">
-    <div class="fantasy-bg">
+  <body class="game-container">
+    <div class="game-content">
       <%= yield %>
     </div>
   </body>

@@ -1,472 +1,673 @@
-<% content_for :title, "ミミック使役魔道具" %>
+<% content_for :title, "ミミック制御装置" %>
 
-<div class="akhmrah-controller min-h-screen p-4 flex items-center justify-center">
-  <!-- 古代魔法石板本体 -->
-  <div class="magic-tablet w-full max-w-sm mx-auto bg-gradient-to-b from-stone-600 via-stone-700 to-stone-800 rounded-3xl shadow-2xl border-4 border-amber-600 relative overflow-hidden">
-    
-    <!-- 石板の古びた質感レイヤー -->
-    <div class="tablet-weathering absolute inset-0 bg-gradient-to-br from-transparent via-stone-900/40 to-stone-900/60 rounded-3xl"></div>
-    <div class="tablet-cracks absolute inset-0 opacity-30"></div>
-    
-    <!-- 魔法のルーン枠装飾 -->
-    <div class="rune-border absolute top-3 left-3 right-3 h-8 bg-gradient-to-r from-transparent via-amber-400/40 to-transparent rounded-full flex items-center justify-center">
-      <div class="ancient-text text-amber-300 text-lg tracking-wider animate-pulse">𓂀 𓊃 � 𓇳 � 𓊃 𓂀</div>
-    </div>
-    
-    <!-- 石板タイトル -->
-    <div class="tablet-header text-center pt-12 pb-4">
-      <h1 class="text-xl font-bold text-amber-100 mb-1 drop-shadow-lg">古代魔法制御装置</h1>
-      <div class="text-amber-400 text-xs tracking-wide opacity-80">ミミック使役魔道具</div>
-    </div>
+<!-- ナビゲーション -->
+<nav class="game-nav">
+  <h1 class="game-nav-title">🎮 制御装置システム</h1>
+  <div class="game-nav-links">
+    <%= link_to "/explorer", class: "btn-secondary" do %>
+      🔍 探索装置
+    <% end %>
+    <%= link_to "/status", class: "btn-secondary" do %>
+      📊 ステータス
+    <% end %>
+  </div>
+</nav>
 
-    <!-- ステータスルーン（上部） -->
-    <div class="status-runes flex justify-between items-center mx-4 mb-4 bg-stone-800/60 p-2 rounded-xl border border-amber-600/30">
-      <!-- 生命力ルーン -->
-      <div class="life-rune flex items-center space-x-2">
-        <div class="rune-crystal w-7 h-7 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center animate-pulse">
-          <span class="text-stone-900 text-sm font-bold">☥</span>
-        </div>
-        <div class="text-amber-200 text-xs">
-          <div class="opacity-80">生命力</div>
-          <div class="font-bold"><%= @battery_level %>%</div>
-        </div>
-      </div>
+<!-- メインヘッダー -->
+<div class="game-header fade-in-up">
+  <h1 class="game-title">🎮 ミミック制御装置</h1>
+  <div class="game-subtitle">発見されたミミックに制御指令を送信する高度制御システム</div>
+</div>
+
+<!-- システム状態表示 -->
+<div class="game-card fade-in-up">
+  <div class="game-card-header">
+    ⚡ システム状態
+  </div>
+  
+  <div class="game-grid game-grid-3">
+    <div class="status-item">
+      <div class="status-label">制御ユニット</div>
+      <div class="status-value">ONLINE</div>
+    </div>
+    <div class="status-item">
+      <div class="status-label">信号強度</div>
+      <div class="status-value">98%</div>
+    </div>
+    <div class="status-item">
+      <div class="status-label">接続ミミック数</div>
+      <div class="status-value">3</div>
+    </div>
+  </div>
+</div>
+
+<!-- 制御パネル -->
+<div class="game-card fade-in-up">
+  <div class="game-card-header">
+    🎛️ 制御パネル
+  </div>
+  
+  <div class="game-grid game-grid-2">
+    <!-- 基本制御 -->
+    <div class="space-y-4">
+      <h3 class="section-title">基本制御</h3>
       
-      <!-- 神託ルーン -->
-      <div class="oracle-rune flex items-center space-x-2">
-        <div class="rune-crystal w-7 h-7 bg-gradient-to-br <%= @connection_status == 'connected' ? 'from-emerald-400 to-emerald-600 animate-pulse' : 'from-red-400 to-red-600' %> rounded-full flex items-center justify-center">
-          <span class="text-stone-900 text-sm font-bold">𓂀</span>
-        </div>
-        <div class="text-amber-200 text-xs">
-          <div class="opacity-80">神託</div>
-          <div class="font-bold text-xs">
-            <%= @connection_status == 'connected' ? '降臨中' : '断絶' %>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- メイン制御魔法陣 -->
-    <div class="control-mandala relative w-64 h-64 mx-auto mb-4">
-      <!-- 外側魔法陣 -->
-      <div class="outer-circle absolute inset-0 border-3 border-amber-500/60 rounded-full bg-gradient-radial from-amber-900/10 via-stone-800/20 to-transparent animate-spin-slow">
-        <!-- 魔法陣の装飾線 -->
-        <div class="circle-decorations absolute inset-4 border border-amber-400/40 rounded-full">
-          <div class="inner-decorations absolute inset-6 border border-amber-300/30 rounded-full"></div>
-        </div>
-      </div>
-      
-      <!-- 中央のアクメンラーの印章 -->
-      <div class="center-seal absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 z-20">
-        <button class="stop-rune w-full h-full rounded-full bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 border-2 border-amber-400 flex items-center justify-center text-stone-900 font-bold text-xl shadow-lg transition-all duration-200 active:scale-95 active:shadow-inner" data-direction="stop">
-          <span class="drop-shadow-sm">𓊖</span>
+      <div class="space-y-3">
+        <button onclick="sendCommand('activate')" 
+                class="btn-primary w-full">
+          🟢 ミミック起動
+        </button>
+        
+        <button onclick="sendCommand('sleep')" 
+                class="btn-primary w-full">
+          💤 スリープモード
+        </button>
+        
+        <button onclick="sendCommand('recall')" 
+                class="btn-primary w-full">
+          🔄 帰還指令
         </button>
       </div>
-      
-      <!-- 8方向の制御ルーン石 -->
-      <!-- 北 -->
-      <button class="direction-rune absolute top-4 left-1/2 ml-[-20px] z-10" data-direction="north">
-        <div class="rune-stone w-10 h-10 bg-gradient-to-br from-stone-500 via-stone-600 to-stone-700 rounded-lg border-2 border-amber-500/70 flex items-center justify-center transition-all duration-200 active:scale-90 active:shadow-inner hover:border-amber-400 hover:shadow-lg hover:shadow-amber-400/50">
-          <span class="text-amber-300 text-base font-bold drop-shadow-sm">𓈖</span>
-        </div>
-      </button>
-      
-      <!-- 北東 -->
-      <button class="direction-rune absolute top-8 right-8 z-10" data-direction="northeast">
-        <div class="rune-stone w-10 h-10 bg-gradient-to-br from-stone-500 via-stone-600 to-stone-700 rounded-lg border-2 border-amber-500/70 flex items-center justify-center transition-all duration-200 active:scale-90 active:shadow-inner hover:border-amber-400 hover:shadow-lg hover:shadow-amber-400/50">
-          <span class="text-amber-300 text-base font-bold drop-shadow-sm">𓈗</span>
-        </div>
-      </button>
-      
-      <!-- 東 -->
-      <button class="direction-rune absolute top-1/2 right-4 mt-[-20px] z-10" data-direction="east">
-        <div class="rune-stone w-10 h-10 bg-gradient-to-br from-stone-500 via-stone-600 to-stone-700 rounded-lg border-2 border-amber-500/70 flex items-center justify-center transition-all duration-200 active:scale-90 active:shadow-inner hover:border-amber-400 hover:shadow-lg hover:shadow-amber-400/50">
-          <span class="text-amber-300 text-base font-bold drop-shadow-sm">𓇌</span>
-        </div>
-      </button>
-      
-      <!-- 南東 -->
-      <button class="direction-rune absolute bottom-8 right-8 z-10" data-direction="southeast">
-        <div class="rune-stone w-10 h-10 bg-gradient-to-br from-stone-500 via-stone-600 to-stone-700 rounded-lg border-2 border-amber-500/70 flex items-center justify-center transition-all duration-200 active:scale-90 active:shadow-inner hover:border-amber-400 hover:shadow-lg hover:shadow-amber-400/50">
-          <span class="text-amber-300 text-base font-bold drop-shadow-sm">𓈘</span>
-        </div>
-      </button>
-      
-      <!-- 南 -->
-      <button class="direction-rune absolute bottom-4 left-1/2 ml-[-20px] z-10" data-direction="south">
-        <div class="rune-stone w-10 h-10 bg-gradient-to-br from-stone-500 via-stone-600 to-stone-700 rounded-lg border-2 border-amber-500/70 flex items-center justify-center transition-all duration-200 active:scale-90 active:shadow-inner hover:border-amber-400 hover:shadow-lg hover:shadow-amber-400/50">
-          <span class="text-amber-300 text-base font-bold drop-shadow-sm">𓇯</span>
-        </div>
-      </button>
-      
-      <!-- 南西 -->
-      <button class="direction-rune absolute bottom-8 left-8 z-10" data-direction="southwest">
-        <div class="rune-stone w-10 h-10 bg-gradient-to-br from-stone-500 via-stone-600 to-stone-700 rounded-lg border-2 border-amber-500/70 flex items-center justify-center transition-all duration-200 active:scale-90 active:shadow-inner hover:border-amber-400 hover:shadow-lg hover:shadow-amber-400/50">
-          <span class="text-amber-300 text-base font-bold drop-shadow-sm">𓈙</span>
-        </div>
-      </button>
-      
-      <!-- 西 -->
-      <button class="direction-rune absolute top-1/2 left-4 mt-[-20px] z-10" data-direction="west">
-        <div class="rune-stone w-10 h-10 bg-gradient-to-br from-stone-500 via-stone-600 to-stone-700 rounded-lg border-2 border-amber-500/70 flex items-center justify-center transition-all duration-200 active:scale-90 active:shadow-inner hover:border-amber-400 hover:shadow-lg hover:shadow-amber-400/50">
-          <span class="text-amber-300 text-base font-bold drop-shadow-sm">𓅞</span>
-        </div>
-      </button>
-      
-      <!-- 北西 -->
-      <button class="direction-rune absolute top-8 left-8 z-10" data-direction="northwest">
-        <div class="rune-stone w-10 h-10 bg-gradient-to-br from-stone-500 via-stone-600 to-stone-700 rounded-lg border-2 border-amber-500/70 flex items-center justify-center transition-all duration-200 active:scale-90 active:shadow-inner hover:border-amber-400 hover:shadow-lg hover:shadow-amber-400/50">
-          <span class="text-amber-300 text-base font-bold drop-shadow-sm">𓈚</span>
-        </div>
-      </button>
-    </div>
-
-    <!-- 下部装飾と警告文 -->
-    <div class="tablet-footer text-center mb-4">
-      <div class="ancient-warning text-amber-300/80 text-xs mb-3 italic px-4">
-        "古代の力を操る者よ、慎重に魔法を織りなせ"
-      </div>
-      
-      <!-- ナビゲーション -->
-      <div class="nav-tablets flex justify-center space-x-3 px-4">
-        <%= link_to explorer_path, class: "nav-tablet" do %>
-          <div class="bg-stone-700 hover:bg-stone-600 px-3 py-2 rounded-lg border border-amber-500/50 transition-all hover:border-amber-400 hover:shadow-lg hover:shadow-amber-400/30">
-            <span class="text-amber-200 text-xs font-semibold">𓈝 探索</span>
-          </div>
-        <% end %>
-        <%= link_to status_path, class: "nav-tablet" do %>
-          <div class="bg-stone-700 hover:bg-stone-600 px-3 py-2 rounded-lg border border-amber-500/50 transition-all hover:border-amber-400 hover:shadow-lg hover:shadow-amber-400/30">
-            <span class="text-amber-200 text-xs font-semibold">𓊪 状態</span>
-          </div>
-        <% end %>
-      </div>
     </div>
     
+    <!-- 高度制御 -->
+    <div class="space-y-4">
+      <h3 class="section-title">高度制御</h3>
+      
+      <div class="space-y-3">
+        <button onclick="sendCommand('scan')" 
+                class="btn-primary w-full">
+          🔎 環境スキャン
+        </button>
+        
+        <button onclick="sendCommand('stealth')" 
+                class="btn-primary w-full">
+          👤 ステルスモード
+        </button>
+        
+        <button onclick="sendCommand('emergency')" 
+                class="btn-danger w-full">
+          🚨 緊急停止
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 通信ログ -->
+<div class="game-card fade-in-up">
+  <div class="game-card-header">
+    📡 通信ログ
+  </div>
+  
+  <div id="command-log" class="terminal-log">
+    <div class="terminal-line">[<%= Time.current.strftime("%H:%M:%S") %>] システム初期化完了</div>
+    <div class="terminal-line">[<%= Time.current.strftime("%H:%M:%S") %>] 制御装置待機中...</div>
+  </div>
+  
+  <div class="text-center mt-4">
+    <button onclick="clearLog()" class="btn-secondary">
+      🗑️ ログクリア
+    </button>
   </div>
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const runeButtons = document.querySelectorAll('.direction-rune, .stop-rune');
+function sendCommand(command) {
+  const log = document.getElementById('command-log');
+  const timestamp = new Date().toLocaleTimeString();
   
-  // タッチとクリックの両方に対応
-  runeButtons.forEach(button => {
-    // クリック/タップイベント
-    button.addEventListener('click', handleRuneActivation);
+  // ログに追加
+  const logEntry = document.createElement('div');
+  logEntry.className = 'terminal-line';
+  logEntry.textContent = `[${timestamp}] 指令送信: ${command}`;
+  log.appendChild(logEntry);
+  
+  // 成功/失敗の擬似判定
+  setTimeout(() => {
+    const success = Math.random() > 0.2; // 80%の確率で成功
+    const statusEntry = document.createElement('div');
+    statusEntry.className = 'terminal-line';
     
-    // タッチイベント（モバイル最適化）
+    if (success) {
+      statusEntry.textContent = `[${timestamp}] ✅ 指令実行成功`;
+      statusEntry.style.color = 'var(--success)';
+    } else {
+      statusEntry.textContent = `[${timestamp}] ❌ 指令実行失敗`;
+      statusEntry.style.color = 'var(--error)';
+    }
+    
+    log.appendChild(statusEntry);
+    log.scrollTop = log.scrollHeight;
+  }, 500);
+}
+
+function clearLog() {
+  const log = document.getElementById('command-log');
+  log.innerHTML = `
+    <div class="terminal-line">[${new Date().toLocaleTimeString()}] ログクリア完了</div>
+    <div class="terminal-line">[${new Date().toLocaleTimeString()}] 制御装置待機中...</div>
+  `;
+}
+
+// ページロード時のアニメーション
+document.addEventListener('DOMContentLoaded', function() {
+  const cards = document.querySelectorAll('.fade-in-up');
+  
+  cards.forEach((card, index) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    
+    setTimeout(() => {
+      card.style.transition = 'all 0.5s ease';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }, 100 * index);
+  });
+});
+</script>
+
+<div class="mimic-controller min-h-screen bg-gradient-to-br from-stone-900 via-stone-800 to-amber-900 p-4 flex flex-col">
+  <!-- ナビゲーション -->
+  <nav class="w-full max-w-4xl mx-auto mb-4">
+    <div class="flex justify-between items-center bg-stone-800/80 backdrop-blur-sm rounded-xl p-3 border border-amber-600/30">
+      <h1 class="text-xl font-bold text-amber-100">🔮 ミミック制御装置</h1>
+      <div class="flex space-x-2">
+        <%= link_to explorer_path, class: "px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg transition-colors" do %>
+          探索画面
+        <% end %>
+        <!--
+        <%= link_to status_path, class: "px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors" do %>
+          機器診断
+        <% end %>
+        --->
+      </div>
+    </div>
+  </nav>
+
+  <div class="flex-1 flex justify-center max-w-4xl mx-auto w-full">
+    <!-- コントローラー -->
+    <div class="w-full max-w-md">
+      <!-- メッセージ表示エリア -->
+      <div id="message-area" class="mb-4 min-h-[60px] flex items-center justify-center">
+        <!-- メッセージがここに表示されます -->
+      </div>
+
+      <!-- メイン制御パネル -->
+      <div class="control-panel">
+        <div class="direction-controller relative w-80 h-80 mx-auto bg-gradient-to-br from-stone-700 via-stone-800 to-stone-900 rounded-xl border-2 border-stone-600 shadow-xl">
+          
+          <!-- 中央停止ボタン -->
+                    <!-- 中央停止ボタン -->
+          <button id="stop-btn" 
+                  class="bg-gradient-to-br from-red-600 to-red-700 
+                         rounded-full border-2 border-red-500 
+                         flex items-center justify-center text-white font-bold text-xl 
+                         shadow-md transition-colors duration-200 
+                         hover:bg-red-500 hover:shadow-lg
+                         touch-manipulation select-none"
+                  data-direction="Stop">
+            <span class="text-2xl">●</span>
+          </button>
+          
+          <!-- 8方向ボタン -->
+          <!-- Forward (北) -->
+          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
+                         rounded-lg border border-stone-500 
+                         flex items-center justify-center text-white font-bold text-lg 
+                         transition-colors duration-200 
+                         touch-manipulation select-none"
+                  data-direction="Forward">
+            <span>↑</span>
+          </button>
+          
+          <!-- RightForward (北東) -->
+          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
+                         rounded-lg border border-stone-500 
+                         flex items-center justify-center text-white font-bold text-lg 
+                         transition-colors duration-200 
+                         touch-manipulation select-none"
+                  data-direction="RightForward">
+            <span>↗</span>
+          </button>
+          
+          <!-- Right (東) -->
+          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
+                         rounded-lg border border-stone-500 
+                         flex items-center justify-center text-white font-bold text-lg 
+                         transition-colors duration-200 
+                         touch-manipulation select-none"
+                  data-direction="Right">
+            <span>→</span>
+          </button>
+          
+          <!-- RightBackward (南東) -->
+          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
+                         rounded-lg border border-stone-500 
+                         flex items-center justify-center text-white font-bold text-lg 
+                         transition-colors duration-200 
+                         touch-manipulation select-none"
+                  data-direction="RightBackward">
+            <span>↘</span>
+          </button>
+          
+          <!-- Backward (南) -->
+          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
+                         rounded-lg border border-stone-500 
+                         flex items-center justify-center text-white font-bold text-lg 
+                         transition-colors duration-200 
+                         touch-manipulation select-none"
+                  data-direction="Backward">
+            <span>↓</span>
+          </button>
+          
+          <!-- LeftBackward (南西) -->
+          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
+                         rounded-lg border border-stone-500 
+                         flex items-center justify-center text-white font-bold text-lg 
+                         transition-colors duration-200 
+                         touch-manipulation select-none"
+                  data-direction="LeftBackward">
+            <span>↙</span>
+          </button>
+          
+          <!-- Left (西) -->
+          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
+                         rounded-lg border border-stone-500 
+                         flex items-center justify-center text-white font-bold text-lg 
+                         transition-colors duration-200 
+                         touch-manipulation select-none"
+                  data-direction="Left">
+            <span>←</span>
+          </button>
+          
+          <!-- LeftForward (北西) -->
+          <button class="direction-btn bg-stone-600 hover:bg-stone-500 
+                         rounded-lg border border-stone-500 
+                         flex items-center justify-center text-white font-bold text-lg 
+                         transition-colors duration-200 
+                         touch-manipulation select-none"
+                  data-direction="LeftForward">
+            <span>↖</span>
+          </button>
+        </div>
+        
+        <!-- 操作説明 -->
+        <div class="instructions mt-4 text-center text-amber-300/60 text-sm">
+          <p>Curiosity/WebAPI準拠ローバーコントローラー</p>
+          <p class="mt-1">●停止 | ↑←↓→移動</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 完全位置固定CSS -->
+<style>
+/* ボタンの位置を絶対固定 - 最強版 */
+.direction-controller {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* 全ボタンの基本固定 */
+.direction-btn, #stop-btn {
+  position: absolute !important;
+  top: var(--btn-top) !important;
+  left: var(--btn-left) !important;
+  right: var(--btn-right) !important;
+  bottom: var(--btn-bottom) !important;
+  transform: var(--btn-transform) !important;
+  width: var(--btn-width) !important;
+  height: var(--btn-height) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 停止ボタンの完全固定 */
+#stop-btn {
+  --btn-top: 50%;
+  --btn-left: 50%;
+  --btn-right: auto;
+  --btn-bottom: auto;
+  --btn-transform: translate(-50%, -50%);
+  --btn-width: 4rem;
+  --btn-height: 4rem;
+}
+
+/* 方向ボタンの個別固定位置 */
+.direction-btn[data-direction="Forward"] {
+  --btn-top: 0.75rem;
+  --btn-left: 50%;
+  --btn-right: auto;
+  --btn-bottom: auto;
+  --btn-transform: translateX(-50%);
+  --btn-width: 3rem;
+  --btn-height: 3rem;
+}
+
+.direction-btn[data-direction="RightForward"] {
+  --btn-top: 1.5rem;
+  --btn-left: auto;
+  --btn-right: 1.5rem;
+  --btn-bottom: auto;
+  --btn-transform: none;
+  --btn-width: 3rem;
+  --btn-height: 3rem;
+}
+
+.direction-btn[data-direction="Right"] {
+  --btn-top: 50%;
+  --btn-left: auto;
+  --btn-right: 0.75rem;
+  --btn-bottom: auto;
+  --btn-transform: translateY(-50%);
+  --btn-width: 3rem;
+  --btn-height: 3rem;
+}
+
+.direction-btn[data-direction="RightBackward"] {
+  --btn-top: auto;
+  --btn-left: auto;
+  --btn-right: 1.5rem;
+  --btn-bottom: 1.5rem;
+  --btn-transform: none;
+  --btn-width: 3rem;
+  --btn-height: 3rem;
+}
+
+.direction-btn[data-direction="Backward"] {
+  --btn-top: auto;
+  --btn-left: 50%;
+  --btn-right: auto;
+  --btn-bottom: 0.75rem;
+  --btn-transform: translateX(-50%);
+  --btn-width: 3rem;
+  --btn-height: 3rem;
+}
+
+.direction-btn[data-direction="LeftBackward"] {
+  --btn-top: auto;
+  --btn-left: 1.5rem;
+  --btn-right: auto;
+  --btn-bottom: 1.5rem;
+  --btn-transform: none;
+  --btn-width: 3rem;
+  --btn-height: 3rem;
+}
+
+.direction-btn[data-direction="Left"] {
+  --btn-top: 50%;
+  --btn-left: 0.75rem;
+  --btn-right: auto;
+  --btn-bottom: auto;
+  --btn-transform: translateY(-50%);
+  --btn-width: 3rem;
+  --btn-height: 3rem;
+}
+
+.direction-btn[data-direction="LeftForward"] {
+  --btn-top: 1.5rem;
+  --btn-left: 1.5rem;
+  --btn-right: auto;
+  --btn-bottom: auto;
+  --btn-transform: none;
+  --btn-width: 3rem;
+  --btn-height: 3rem;
+}
+
+/* 視覚エフェクトのみ（位置変更なし） */
+.button-active {
+  box-shadow: inset 0 4px 8px rgba(0,0,0,0.3) !important;
+  opacity: 0.8 !important;
+}
+
+/* 変形を完全に無効化 */
+.direction-btn:hover,
+.direction-btn:active,
+.direction-btn:focus,
+#stop-btn:hover,
+#stop-btn:active,
+#stop-btn:focus {
+  transform: var(--btn-transform) !important;
+  top: var(--btn-top) !important;
+  left: var(--btn-left) !important;
+  right: var(--btn-right) !important;
+  bottom: var(--btn-bottom) !important;
+  position: absolute !important;
+}
+
+/* JavaScript影響の完全無効化 */
+.direction-btn[style],
+#stop-btn[style] {
+  position: absolute !important;
+  top: var(--btn-top) !important;
+  left: var(--btn-left) !important;
+  right: var(--btn-right) !important;
+  bottom: var(--btn-bottom) !important;
+  transform: var(--btn-transform) !important;
+}
+
+@keyframes pulse-success {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shake-error {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.message-success {
+  animation: pulse-success 0.6s ease-in-out;
+}
+
+.message-error {
+  animation: shake-error 0.5s ease-in-out;
+}
+</style>
+
+<!-- JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('🔮 Curiosity/WebAPI ミミック制御装置が初期化されました');
+  
+  // 要素の取得
+  const directionButtons = document.querySelectorAll('.direction-btn');
+  const stopButton = document.getElementById('stop-btn');
+  const messageArea = document.getElementById('message-area');
+  
+  // すべてのボタン
+  const allButtons = [...directionButtons, stopButton];
+  
+  // イベントリスナーの設定
+  allButtons.forEach(button => {
+    // クリック/タップイベント
+    button.addEventListener('click', handleButtonClick);
+    
+    // タッチイベント（モバイル対応）
     button.addEventListener('touchstart', handleTouchStart, { passive: false });
     button.addEventListener('touchend', handleTouchEnd, { passive: false });
     
-    // マウスイベント（デスクトップ用）
+    // マウスイベント
     button.addEventListener('mousedown', handleMouseDown);
     button.addEventListener('mouseup', handleMouseUp);
     button.addEventListener('mouseleave', handleMouseUp);
+    
+    // 重複イベントの防止
+    button.addEventListener('touchmove', function(e) { e.preventDefault(); });
   });
   
-  function handleRuneActivation(event) {
+  // ボタンクリック処理
+  function handleButtonClick(event) {
     event.preventDefault();
     const direction = this.dataset.direction;
     
-    // 古代魔法発動
-    activateAncientMagic(this, direction);
-    sendMagicCommand(direction);
+    console.log(`🎮 ボタンクリック: ${direction}`);
+    
+    // ボタンエフェクト
+    addButtonEffect(this);
+    
+    // API送信
+    sendRoverCommand(direction);
   }
   
+  // タッチ/マウスイベント処理
   function handleTouchStart(event) {
     event.preventDefault();
-    this.classList.add('rune-activated');
+    this.classList.add('button-active');
     
-    // ハプティックフィードバック（対応デバイスのみ）
+    // ハプティックフィードバック
     if ('vibrate' in navigator) {
-      navigator.vibrate(50); // 50ms の軽い振動
+      navigator.vibrate(50);
     }
-    
-    createMysticRipple(this);
   }
   
   function handleTouchEnd(event) {
     event.preventDefault();
-    this.classList.remove('rune-activated');
+    this.classList.remove('button-active');
   }
   
   function handleMouseDown(event) {
-    this.classList.add('rune-activated');
-    createMysticRipple(this);
+    this.classList.add('button-active');
   }
   
   function handleMouseUp(event) {
-    this.classList.remove('rune-activated');
+    this.classList.remove('button-active');
   }
   
-  function activateAncientMagic(runeElement, direction) {
-    // ルーンの一時的な光る効果
-    runeElement.style.transition = 'all 0.1s ease';
-    runeElement.style.transform = 'scale(0.95)';
+  // ボタンエフェクト（位置固定）
+  function addButtonEffect(button) {
+    // 位置を変更せず、視覚的エフェクトのみ
+    button.style.boxShadow = 'inset 0 4px 8px rgba(0,0,0,0.3)';
+    button.style.opacity = '0.8';
     
     setTimeout(() => {
-      runeElement.style.transform = '';
-      createAncientAura(runeElement);
-    }, 100);
+      button.style.boxShadow = '';
+      button.style.opacity = '';
+    }, 150);
+  }
+  
+  // Curiosity/WebAPI仕様のモックデータ生成
+  function generateCuriosityData(direction) {
+    return {
+      id: 'mimic-rover-001',
+      uptime: Math.floor(Math.random() * 86400), // 0-24時間（秒）
+      batteryLevel: (Math.random() * (95 - 20) + 20).toFixed(1), // 20-95%
+      voltage: (Math.random() * (4.2 - 3.3) + 3.3).toFixed(2), // 3.3-4.2V
+      isCharging: Math.random() > 0.8, // 20%の確率で充電中
+      temperature: (Math.random() * (35 - 15) + 15).toFixed(1), // 15-35°C
+      pressure: (Math.random() * (1050 - 950) + 950).toFixed(1), // 950-1050hPa
+      humidity: (Math.random() * (80 - 30) + 30).toFixed(1), // 30-80%
+      distance: (Math.random() * (500 - 10) + 10).toFixed(1), // 10-500cm
+      isCatching: Math.random() > 0.9, // 10%の確率でロック中
+      ledBrightness: Math.floor(Math.random() * 256), // 0-255
+      direction: direction,
+      motorFrontLeft: Math.floor(Math.random() * 256), // 0-255
+      motorBackLeft: Math.floor(Math.random() * 256),
+      motorFrontRight: Math.floor(Math.random() * 256),
+      motorBackRight: Math.floor(Math.random() * 256),
+      // image: 画像ファイルは実装時に追加
+    };
+  }
+  
+  // ローバーコマンド送信（Curiosity/WebAPI仕様）
+  async function sendRoverCommand(direction) {
+    const roverData = generateCuriosityData(direction);
     
-    // 魔法陣の回転速度を一時的に上げる
-    const mandala = document.querySelector('.outer-circle');
-    if (mandala) {
-      mandala.style.animationDuration = '2s';
-      setTimeout(() => {
-        mandala.style.animationDuration = '120s';
-      }, 1000);
+    console.log(`🚀 Curiosity送信コマンド: ${direction}`);
+    console.log('📊 ローバーデータ:', roverData);
+    
+    // ローディング表示
+    showLoadingMessage(direction);
+    
+    try {
+      // フォームデータを作成（Curiosity/WebAPI仕様）
+      const formData = new FormData();
+      Object.keys(roverData).forEach(key => {
+        formData.append(key, roverData[key]);
+      });
+      
+      // CSRF トークンの取得
+      const csrfToken = document.querySelector('meta[name="csrf-token"]');
+      
+      // API送信
+      const response = await fetch('/api/v0/post', {
+        method: 'POST',
+        headers: {
+          'X-CSRF-Token': csrfToken ? csrfToken.content : ''
+        },
+        body: formData
+      });
+      
+      const result = await response.json();
+      
+      if (response.ok && result.status === 'success') {
+        console.log('✅ Curiosity API送信成功:', result);
+        showSuccessMessage(direction, result);
+      } else {
+        console.error('❌ Curiosity API送信失敗:', result);
+        showErrorMessage(direction, result);
+      }
+      
+    } catch (error) {
+      console.error('💥 ネットワークエラー:', error);
+      showErrorMessage(direction, { message: error.message });
     }
   }
   
-  function createMysticRipple(element) {
-    const ripple = document.createElement('div');
-    ripple.className = 'mystic-ripple';
-    ripple.style.cssText = `
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.8) 0%, rgba(255, 140, 0, 0.4) 50%, transparent 100%);
-      animation: mystic-expand 0.6s ease-out forwards;
-      pointer-events: none;
-      z-index: 100;
+  // メッセージ表示関数
+  function showLoadingMessage(direction) {
+    messageArea.innerHTML = `
+      <div class="bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg flex items-center space-x-2">
+        <div class="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full"></div>
+        <span>送信中: ${getDirectionLabel(direction)}</span>
+      </div>
     `;
-    
-    element.style.position = 'relative';
-    element.appendChild(ripple);
-    
-    setTimeout(() => {
-      ripple.remove();
-    }, 600);
   }
   
-  function createAncientAura(element) {
-    const aura = document.createElement('div');
-    aura.className = 'ancient-aura';
-    aura.style.cssText = `
-      position: absolute;
-      top: -10px;
-      left: -10px;
-      right: -10px;
-      bottom: -10px;
-      border: 2px solid rgba(212, 175, 55, 0.6);
-      border-radius: inherit;
-      background: radial-gradient(circle, transparent 60%, rgba(212, 175, 55, 0.1) 100%);
-      animation: ancient-aura-pulse 1s ease-out forwards;
-      pointer-events: none;
-      z-index: 50;
+  function showSuccessMessage(direction, result) {
+    messageArea.innerHTML = `
+      <div class="bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg message-success">
+        <div class="text-center">✅ ${getDirectionLabel(direction)} 送信成功</div>
+        <div class="text-xs text-green-100 opacity-90 text-center mt-1">
+          ID: ${result.data?.rover_id || 'N/A'}
+        </div>
+      </div>
     `;
     
-    element.style.position = 'relative';
-    element.appendChild(aura);
-    
     setTimeout(() => {
-      aura.remove();
-    }, 1000);
-  }
-  
-  function sendMagicCommand(direction) {
-    console.log(`🔮 古代魔法「${direction}」の呪文を詠唱...`);
-    
-    fetch('/send_command', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
-      },
-      body: JSON.stringify({ command: direction })
-    }).then(response => {
-      if (response.ok) {
-        showDivineBlessing(direction);
-        updateMagicAura('success');
-      } else {
-        throw new Error('魔法の伝達に失敗');
-      }
-    }).catch(error => {
-      console.error('古代魔法の発動に失敗:', error);
-      showAncientCurse();
-      updateMagicAura('error');
-    });
-  }
-  
-  function showDivineBlessing(direction) {
-    const directionNames = {
-      'north': '北方',
-      'northeast': '北東',
-      'east': '東方',
-      'southeast': '南東',
-      'south': '南方',
-      'southwest': '南西',
-      'west': '西方',
-      'northwest': '北西',
-      'stop': '静寂'
-    };
-    
-    const blessing = document.createElement('div');
-    blessing.innerHTML = `✨ ${directionNames[direction]}の神託が降臨 ✨`;
-    blessing.style.cssText = `
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(45deg, rgba(212, 175, 55, 0.95), rgba(255, 140, 0, 0.9));
-      color: #1a1612;
-      padding: 12px 24px;
-      border-radius: 30px;
-      font-weight: bold;
-      font-size: 14px;
-      box-shadow: 
-        0 4px 12px rgba(0, 0, 0, 0.3),
-        0 0 20px rgba(212, 175, 55, 0.6);
-      border: 2px solid rgba(255, 215, 0, 0.8);
-      z-index: 10000;
-      animation: divine-descent 3s ease-in-out forwards;
-    `;
-    
-    document.body.appendChild(blessing);
-    
-    setTimeout(() => {
-      blessing.remove();
+      messageArea.innerHTML = '';
     }, 3000);
   }
   
-  function showAncientCurse() {
-    const curse = document.createElement('div');
-    curse.innerHTML = '💀 古代の封印により魔法が阻まれた';
-    curse.style.cssText = `
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(45deg, rgba(139, 0, 0, 0.95), rgba(205, 92, 92, 0.9));
-      color: white;
-      padding: 12px 24px;
-      border-radius: 30px;
-      font-weight: bold;
-      font-size: 14px;
-      box-shadow: 
-        0 4px 12px rgba(0, 0, 0, 0.5),
-        0 0 20px rgba(139, 0, 0, 0.6);
-      border: 2px solid rgba(255, 0, 0, 0.8);
-      z-index: 10000;
-      animation: curse-shake 2s ease-in-out forwards;
+  function showErrorMessage(direction, result) {
+    messageArea.innerHTML = `
+      <div class="bg-red-600 text-white px-4 py-2 rounded-lg shadow-lg message-error">
+        ❌ ${getDirectionLabel(direction)} 送信失敗
+      </div>
     `;
     
-    document.body.appendChild(curse);
-    
     setTimeout(() => {
-      curse.remove();
-    }, 2000);
+      messageArea.innerHTML = '';
+    }, 3000);
   }
   
-  function updateMagicAura(type) {
-    const tablet = document.querySelector('.magic-tablet');
-    if (type === 'success') {
-      tablet.style.boxShadow = `
-        inset 0 0 40px rgba(0, 0, 0, 0.8),
-        inset 0 0 80px rgba(212, 175, 55, 0.2),
-        0 0 80px rgba(212, 175, 55, 0.4),
-        0 15px 35px rgba(0, 0, 0, 0.8)`;
-    } else if (type === 'error') {
-      tablet.style.boxShadow = `
-        inset 0 0 40px rgba(0, 0, 0, 0.8),
-        inset 0 0 80px rgba(139, 0, 0, 0.2),
-        0 0 80px rgba(139, 0, 0, 0.4),
-        0 15px 35px rgba(0, 0, 0, 0.8)`;
-    }
-    
-    setTimeout(() => {
-      tablet.style.boxShadow = ''; // 元に戻す
-    }, 2000);
+  // 方向ラベル取得
+  function getDirectionLabel(direction) {
+    const labels = {
+      'Forward': '前進',
+      'Backward': '後退',
+      'Left': '左',
+      'Right': '右',
+      'LeftForward': '左前',
+      'RightForward': '右前',
+      'LeftBackward': '左後',
+      'RightBackward': '右後',
+      'Stop': '停止'
+    };
+    return labels[direction] || direction;
   }
-  
-  // アクメンラーの目（接続状態）の神秘的効果
-  setInterval(() => {
-    const oracleRune = document.querySelector('.oracle-rune .rune-crystal');
-    if (oracleRune && oracleRune.classList.contains('from-emerald-400')) {
-      // 神託が降臨している時の特別効果
-      if (Math.random() > 0.92) { // 8%の確率で神秘的な光
-        oracleRune.style.boxShadow = `
-          inset 0 2px 4px rgba(255, 255, 255, 0.3),
-          inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-          0 0 30px rgba(16, 185, 129, 0.8),
-          0 0 50px rgba(16, 185, 129, 0.4)`;
-        setTimeout(() => {
-          oracleRune.style.boxShadow = '';
-        }, 1500);
-      }
-    }
-  }, 3000);
 });
-
-// 動的CSSアニメーションの追加
-const magicStyles = document.createElement('style');
-magicStyles.textContent = `
-  @keyframes mystic-expand {
-    0% {
-      width: 20px;
-      height: 20px;
-      opacity: 0.8;
-    }
-    100% {
-      width: 80px;
-      height: 80px;
-      opacity: 0;
-    }
-  }
-  
-  @keyframes ancient-aura-pulse {
-    0% {
-      opacity: 0;
-      transform: scale(0.8);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.1);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(1.3);
-    }
-  }
-  
-  @keyframes divine-descent {
-    0% {
-      opacity: 0;
-      transform: translateX(-50%) translateY(-30px) scale(0.8);
-    }
-    20% {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
-    80% {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: translateX(-50%) translateY(-20px) scale(0.9);
-    }
-  }
-  
-  @keyframes curse-shake {
-    0%, 100% {
-      opacity: 0;
-      transform: translateX(-50%) translateY(-20px);
-    }
-    10%, 90% {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-    20%, 30%, 40%, 50%, 60%, 70%, 80% {
-      transform: translateX(-50%) translateY(0) translateX(${Math.random() > 0.5 ? '2px' : '-2px'});
-    }
-  }
-`;
-
-document.head.appendChild(magicStyles);
 </script>
