@@ -2,10 +2,10 @@
 
 <!-- ナビゲーション -->
 <nav class="game-nav">
-  <h1 class="game-nav-title">🔍 ミミック探索システム</h1>
+  <h1 class="game-nav-title">🔍 ミミック探索道具</h1>
   <div class="game-nav-links">
     <%= link_to "/controller", class: "btn-secondary" do %>
-      🎮 制御装置
+      🎮 指示魔道具
     <% end %>
     <%= link_to "/status", class: "btn-secondary" do %>
       📊 ステータス
@@ -15,7 +15,7 @@
 
 <!-- メインヘッダー -->
 <div class="game-header fade-in-up">
-  <h1 class="game-title">🔍 ミミック探索システム</h1>
+  <h1 class="game-title">🔍 ミミック探索道具</h1>
   <div class="game-subtitle">隠れているミミックを発見せよ</div>
 </div>
 
@@ -76,13 +76,6 @@
     
     <div id="ai-hint-container" class="ai-hint-content">
       <div class="pulse">🤖 AIローバーが情報を収集中...</div>
-    </div>
-    
-    <div id="hint-metadata" class="mt-2 text-xs opacity-70 hidden" style="color: var(--text-muted);">
-      <div class="flex justify-between">
-        <span id="sensor-summary">センサー情報: 取得中...</span>
-        <span id="hint-timestamp">更新時刻: --</span>
-      </div>
     </div>
   </div>
   
@@ -153,9 +146,6 @@ function startSearch() {
 async function getLatestHint() {
   const button = document.getElementById('get-hint-btn');
   const container = document.getElementById('ai-hint-container');
-  const metadata = document.getElementById('hint-metadata');
-  const sensorSummary = document.getElementById('sensor-summary');
-  const timestamp = document.getElementById('hint-timestamp');
   
   // ボタン無効化
   button.disabled = true;
@@ -174,17 +164,12 @@ async function getLatestHint() {
     const result = await response.json();
     
     if (result.status === 'success') {
-      // ヒント表示
+      // ヒント表示（センサー情報なし）
       container.innerHTML = `
         <div style="color: var(--text-primary);" class="text-lg font-medium leading-relaxed">
           ${result.hint.content}
         </div>
       `;
-      
-      // メタデータ表示
-      sensorSummary.textContent = `センサー情報: ${result.hint.sensor_summary}`;
-      timestamp.textContent = `更新時刻: ${result.hint.created_at}`;
-      metadata.classList.remove('hidden');
       
       // 成功アニメーション
       container.classList.add('pulse');

@@ -2,7 +2,7 @@ require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
-
+  config.hosts << "curiosity.taiseiue.jp"
   # Code is not reloaded between requests.
   config.enable_reloading = false
 
@@ -29,7 +29,7 @@ Rails.application.configure do
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   config.force_ssl = true
-  
+
   # セキュリティヘッダーの強化
   config.force_ssl = true
   config.ssl_options = {

@@ -1,11 +1,11 @@
-<% content_for :title, "ミミック制御装置" %>
+<% content_for :title, "ミミック使役魔道具" %>
 
 <!-- ナビゲーション -->
 <nav class="game-nav">
-  <h1 class="game-nav-title">🎮 制御装置システム</h1>
+  <h1 class="game-nav-title">🎮 ミミック使役魔道具</h1>
   <div class="game-nav-links">
     <%= link_to "/explorer", class: "btn-secondary" do %>
-      🔍 探索装置
+      🔍 探索道具
     <% end %>
     <%= link_to "/status", class: "btn-secondary" do %>
       📊 ステータス
@@ -15,28 +15,28 @@
 
 <!-- メインヘッダー -->
 <div class="game-header fade-in-up">
-  <h1 class="game-title">🎮 ミミック制御装置</h1>
-  <div class="game-subtitle">発見されたミミックに制御指令を送信する高度制御システム</div>
+  <h1 class="game-title">🎮 ミミック使役魔道具</h1>
+  <div class="game-subtitle">発見されたミミックに指示を出す魔法</div>
 </div>
 
 <!-- システム状態表示 -->
 <div class="game-card fade-in-up">
   <div class="game-card-header">
-    ⚡ システム状態
+    ⚡ 魔力状態
   </div>
   
   <div class="game-grid game-grid-3">
     <div class="status-item">
-      <div class="status-label">制御ユニット</div>
-      <div class="status-value">ONLINE</div>
+      <div class="status-label">魔道具</div>
+      <div class="status-value">リンク中</div>
     </div>
     <div class="status-item">
-      <div class="status-label">信号強度</div>
+      <div class="status-label">使役強度</div>
       <div class="status-value">98%</div>
     </div>
     <div class="status-item">
-      <div class="status-label">接続ミミック数</div>
-      <div class="status-value">3</div>
+      <div class="status-label">使役ミミック数</div>
+      <div class="status-value">1</div>
     </div>
   </div>
 </div>
@@ -51,7 +51,7 @@
 <!-- 8方向制御パネル -->
 <div class="game-card fade-in-up">
   <div class="game-card-header">
-    🕹️ 方向制御パネル
+    🕹️ 指示パネル
   </div>
   
   <div class="direction-controller">
@@ -114,7 +114,7 @@
   
   <!-- 操作説明 -->
   <div class="text-center mt-6" style="color: var(--text-muted);">
-    <p class="text-sm">8方向制御システム</p>
+    <p class="text-sm">8方向指示魔法</p>
     <p class="text-xs mt-1">● 停止 | ↑←↓→ 移動 | 斜め移動可能</p>
   </div>
 </div>
@@ -124,12 +124,12 @@
 <!-- 通信ログ -->
 <div class="game-card fade-in-up">
   <div class="game-card-header">
-    📡 通信ログ
+    📡 呪文記録
   </div>
   
   <div id="command-log" class="terminal-log">
-    <div class="terminal-line">[<%= Time.current.strftime("%H:%M:%S") %>] システム初期化完了</div>
-    <div class="terminal-line">[<%= Time.current.strftime("%H:%M:%S") %>] 8方向制御装置待機中...</div>
+    <div class="terminal-line">[<%= Time.current.strftime("%H:%M:%S") %>] 魔道具準備完了</div>
+    <div class="terminal-line">[<%= Time.current.strftime("%H:%M:%S") %>] 8方向指示魔法待機中...</div>
   </div>
   
   <div class="text-center mt-4">
